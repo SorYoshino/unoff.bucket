@@ -1,7 +1,10 @@
+# Local agent instructions
+/AGENTS.md
+
 # Task workspaces and Scoop checks
-/.work/
 /tmp/
 page.html
+/.workspace/
 checkver-*.html
 
 # Logs, temporary files, and backups
