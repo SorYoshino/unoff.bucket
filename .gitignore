@@ -1,5 +1,19 @@
-*.sublime-workspace
-*~
-._*
+# Task workspaces and Scoop checks
+/.work/
+/tmp/
 page.html
 checkver-*.html
+
+# Logs, temporary files, and backups
+*.bak
+*.log
+*.tmp
+*.rej
+*.orig
+
+# Operating system metadata
+._*
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
