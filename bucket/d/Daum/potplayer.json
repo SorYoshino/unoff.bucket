@@ -87,14 +87,15 @@
         "url": "https://t1.kakaocdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html",
         "script": [
             "if ($page -match '\\[(?<tag>\\d+)\\]') {",
-            "    $download_url = 'https://t1.kakaocdn.net/potplayer/PotPlayer/Version/{0}/PotPlayerSetup64.exe' -f $Matches['tag']",
-            "    $download_path = cache_path $app 'unknown' $download_url",
-            "    Invoke-WebRequest -Uri $download_url -OutFile $download_path -UseBasicParsing",
-            "    $version_info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($download_path)",
-            "    $latest_version = '{0}-{1}' -f $version_info.FileVersion, $version_info.ProductVersion",
-            "    $final_download_url = '{0}#/PotPlayer-{1}-x86_64-Setup.exe' -f $download_url, $latest_version",
-            "    Move-Item -Path $download_path -Destination (cache_path $app $latest_version $final_download_url) -Force",
-            "    Write-Output \"$latest_version, $($Matches['tag'])\"",
+            "    $tag = $Matches['tag']",
+            "    $bucket_root = ($file -split '[\\\\/]bucket[\\\\/]', -2)[0]",
+            "    . \"$bucket_root\\scripts\\utilities\\Get-InstallerVersion.ps1\"",
+            "    $url_template = $json.autoupdate.architecture.'64bit'.url.Replace('$matchTag', $tag)",
+            "    $properties = 'FileVersion', 'ProductVersion'",
+            "    $latest_version = Get-InstallerVersion -App $app -UrlTemplate $url_template -VersionProperty $properties",
+            "    if (-not [string]::IsNullOrWhiteSpace($latest_version)) {",
+            "        Write-Output \"$latest_version, $tag\"",
+            "    }",
             "}"
         ],
         "regex": "([\\d.-]+), (?<tag>\\d+)"
