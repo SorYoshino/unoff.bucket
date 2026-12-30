@@ -1,5 +1,5 @@
 {
-    "version": "1.4.4823.50",
+    "version": "1.4.4856.96",
     "description": "A free and open source cross platform OpenVPN client.",
     "homepage": "https://client.pritunl.com",
     "license": {
@@ -9,8 +9,8 @@
     "suggest": {
         "Microsoft Visual C++ 2015-2022 Redistributable": "extras/vcredist2022"
     },
-    "url": "https://github.com/pritunl/pritunl-client/releases/download/1.4.4823.50/Pritunl.exe#/Pritunl-Client_1.4.4823.50_universal_Setup.exe",
-    "hash": "sha512:6d956f85d3d79ba08e8077206291eb504659ec6a7dbea885ffcd396405977af14f5a4592be79e58b85b99c66660c15a32bb912bd21bda5b5b7011515481f6087",
+    "url": "https://github.com/pritunl/pritunl-client/releases/download/1.4.4856.96/Pritunl.exe#/Pritunl-Client_1.4.4856.96_universal_Setup.exe",
+    "hash": "sha512:add4835509235af19bd6d91fbab9bab81f86f1701a76ce1eb6bad90eb845d5c441a27b7bbdbe5b09cce19e3e00766315e3b4f8829d85ce6d4b5d71f47883cfcb",
     "innosetup": true,
     "architecture": {
         "64bit": {
