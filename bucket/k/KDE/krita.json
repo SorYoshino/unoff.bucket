@@ -1,7 +1,7 @@
 {
     "version": "5.3.5",
-    "description": "A professional free and open-source digital painting application.",
-    "homepage": "https://krita.org/",
+    "description": "A digital painting studio for illustration, concept art, comics, and animation.",
+    "homepage": "https://krita.org/en/",
     "license": {
         "identifier": "GPL-3.0-only",
         "url": "https://krita.org/en/about/license/"
@@ -20,12 +20,12 @@
     "shortcuts": [
         [
             "bin\\krita.exe",
-            "Krita"
+            "KDE Applications\\Graphics\\Krita"
         ]
     ],
     "checkver": {
         "url": "https://krita.org/en/download/",
-        "regex": "Download Krita\\s+([\\d.]+)"
+        "regex": "krita-x64-([\\d.]+)\\.zip"
     },
     "autoupdate": {
         "architecture": {

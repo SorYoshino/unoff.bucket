@@ -1,10 +1,10 @@
 {
     "version": "26.12-14451",
-    "description": "A professional video editor supporting multiple formats, advanced editing, effects, audio post-production, and flexible rendering options.",
+    "description": "A multitrack video editor with proxy editing, color correction, and audio mixing.",
     "homepage": "https://kdenlive.org",
     "license": {
         "identifier": "GPL-3.0-only",
-        "url": "https://invent.kde.org/multimedia/kdenlive/-/blob/HEAD/COPYING"
+        "url": "https://invent.kde.org/multimedia/kdenlive/-/blob/HEAD/LICENSES/GPL-3.0-only.txt"
     },
     "architecture": {
         "64bit": {
@@ -16,27 +16,33 @@
     "shortcuts": [
         [
             "bin\\kdenlive.exe",
-            "Kdenlive"
+            "KDE Applications\\Multimedia\\Kdenlive"
         ]
     ],
     "checkver": {
+        "url": "https://cdn.kde.org/ci-builds/multimedia/kdenlive/",
         "script": [
-            "$app_type = 'multimedia'",
-            "$releases_url = 'https://cdn.kde.org/ci-builds/{1}/{0}/' -f $app, $app_type",
-            "$version_sort = { if ($_.href -match '([\\d.]+)/$') { [version]$Matches[1] } }",
-            "$releases_page = Invoke-WebRequest -Uri $releases_url -UseBasicParsing -ErrorAction Stop",
-            "$path_segments = $releases_page.links | Where-Object -FilterScript { $_.href -like 'release-*/' } |",
-            "        Sort-Object -Property $version_sort -Descending | ForEach-Object -MemberName href",
-            "foreach ($path_segment in $path_segments.TrimEnd('/')) {",
-            "    $release_url = 'https://cdn.kde.org/ci-builds/{1}/{0}/{2}/windows/' -f $app, $app_type, $path_segment",
-            "    $response = Invoke-WebRequest -Uri $release_url -UseBasicParsing -SkipHttpErrorCheck -ErrorAction Stop",
-            "    if ($null -eq $response -or $response.StatusCode -ne 200) { continue }",
-            "    $archive_name = $response.Links | Where-Object -FilterScript { $_.href -match '\\.7z$' } |",
-            "            Select-Object -ExpandProperty href -First 1",
-            "    if (-not [string]::IsNullOrWhiteSpace($archive_name)) { Write-Output $archive_name; break }",
+            "if ([string]::IsNullOrWhiteSpace($page)) { return }",
+            "$pattern = 'href=\"release-([\\d.]+)/\"'",
+            "$branch_versions = @{}",
+            "foreach ($match in [regex]::Matches($page, $pattern)) {",
+            "    $branch = $match.Groups[1].Value",
+            "    $branch_version = $branch -as [version]",
+            "    if ($null -ne $branch_version) { $branch_versions[$branch] = $branch_version }",
+            "}",
+            "$branches = $branch_versions.Keys | Sort-Object -Property { $branch_versions[$_] } -Descending",
+            "foreach ($branch in $branches) {",
+            "    $index_url = \"${url}release-$branch/windows/?C=M;O=D\"",
+            "    try {",
+            "        $index = Invoke-WebRequest -Uri $index_url -ErrorAction Stop",
+            "    } catch {",
+            "        if ($_.Exception.Response.StatusCode -eq 404) { continue }",
+            "        throw",
+            "    }",
+            "    if ($index.Content -cmatch $json.checkver.regex) { return $Matches[0] }",
             "}"
         ],
-        "regex": "kdenlive-release_([\\d.-]+)-windows-(?<toolchain>[\\w-]+)-x86_64\\.7z"
+        "regex": "href=\"kdenlive-release_([\\d.-]+)-windows-(?<toolchain>[\\w-]+)-x86_64\\.7z\""
     },
     "autoupdate": {
         "architecture": {
